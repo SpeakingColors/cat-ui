@@ -28,7 +28,7 @@ public:
                               bool highlighted, bool down) override;
 };
 
-// The PurrOne wood, the one look for every plugin and app. drawWood fills one rectangle; drawWoodCheeks draws both side cheeks. Call in paint() before children.
-void drawWood(juce::Graphics&, juce::Rectangle<int> area);
+// The walnut wood (Pawphet look), the one look for every plugin and app. drawWood fills one rectangle; drawWoodCheeks draws both side cheeks. Call in paint() before children.
+void drawWood(juce::Graphics&, juce::Rectangle<int> area, bool right = false);
 void drawWoodCheeks(juce::Graphics&, juce::Rectangle<int> bounds, int cheekWidth);
 }

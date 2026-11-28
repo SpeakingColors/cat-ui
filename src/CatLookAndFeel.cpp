@@ -1,3 +1,4 @@
+#include "catui/WoodData.h"
 #include "catui/CatLookAndFeel.h"
 
 namespace catui
@@ -48,25 +49,33 @@ void CatLookAndFeel::drawButtonBackground(juce::Graphics& g, juce::Button& b, co
     g.drawRoundedRectangle(r, 4.0f, 1.0f);
 }
 
-void drawWood(juce::Graphics& g, juce::Rectangle<int> r)
+static const juce::Image& woodImage(bool right)
 {
-    // The PurrOne wood: dark to warm to mid brown across the width, plus fixed-seed vertical grain (no shimmer on repaint).
-    juce::ColourGradient cg(juce::Colour(0xff3d2210), (float) r.getX(), 0.0f, juce::Colour(0xff3d2210), (float) r.getRight(), 0.0f, false);
-    cg.addColour(0.4, juce::Colour(0xff7b4a26)); cg.addColour(0.75, juce::Colour(0xff5a3419));
-    g.setGradientFill(cg); g.fillRect(r);
-    juce::Random rnd(7);
-    for (int x = r.getX(); x < r.getRight(); x += 2)
+    static const juce::Image l = juce::ImageFileFormat::loadFrom(woodData::left, (size_t) woodData::leftSize);
+    static const juce::Image r = juce::ImageFileFormat::loadFrom(woodData::right, (size_t) woodData::rightSize);
+    return right ? r : l;
+}
+
+void drawWood(juce::Graphics& g, juce::Rectangle<int> r, bool right)
+{
+    // The walnut wood (Pawphet-800 look, chosen 2026-11-27): one image per side, stretched to the cheek, thin black edge.
+    const auto& img = woodImage(right);
+    if (img.isValid())
     {
-        g.setColour(juce::Colour::fromFloatRGBA(0.f, 0.f, 0.f, 0.05f + 0.20f * rnd.nextFloat()));
-        const float wob = rnd.nextFloat() * 2.0f;
-        g.drawLine((float) x + wob, (float) r.getY(), (float) x - wob, (float) r.getBottom(), 1.0f);
+        g.drawImage(img, r.toFloat(), juce::RectanglePlacement::stretchToFit);
     }
-    g.setColour(juce::Colours::black.withAlpha(0.45f)); g.drawRect(r, 1);
+    else
+    {
+        juce::ColourGradient cg(juce::Colour(0xff3d2210), (float) r.getX(), 0.0f, juce::Colour(0xff3d2210), (float) r.getRight(), 0.0f, false);
+        cg.addColour(0.4, juce::Colour(0xff7b4a26)); cg.addColour(0.75, juce::Colour(0xff5a3419));
+        g.setGradientFill(cg); g.fillRect(r);
+    }
+    g.setColour(juce::Colours::black.withAlpha(0.6f)); g.drawRect(r, 1);
 }
 
 void drawWoodCheeks(juce::Graphics& g, juce::Rectangle<int> bounds, int cw)
 {
-    drawWood(g, bounds.removeFromLeft(cw));
-    drawWood(g, bounds.removeFromRight(cw));
+    drawWood(g, bounds.removeFromLeft(cw), false);
+    drawWood(g, bounds.removeFromRight(cw), true);
 }
 }

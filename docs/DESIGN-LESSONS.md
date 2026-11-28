@@ -11,5 +11,5 @@ Rules learned in real testing. Keep adding to this list whenever a bug is fixed.
 - Scaredy Cat crossover defaults are 160 Hz and 2.8 kHz (the reference plugin's defaults, the user's choice on 2026-10-19). Replaces 122.2659 and 1976.9132 in item 18. Old saved states keep their own crossover values.
 - Releases: the plugin version comes from the release tag (workflow edits project VERSION before cmake), so the gear menu, installer and GitHub release match; no manual version bump. Before any push, pull --rebase: other sessions push to the same repos (a Ko-fi link was added to scaredy-cat that way).
 
-## The wood panel (decided 2026-10-19)
-One wood for every plugin and app: the PurrOne wood (`catui::drawWood`, `drawWoodCheeks`): dark `#3d2210`, warm `#7b4a26` at 40%, mid `#5a3419` at 75%, fixed-seed vertical grain, thin black edge. Never draw a different wood; call the cat-ui function. Web mockups use the same three colours with a vertical grain.
+## The wood panel (changed 2026-11-27)
+One wood for every plugin and app: the walnut of Pawphet-800 (chosen by the owner over nine other woods, "much better than all the other ones"). JUCE: `catui::drawWood`, `drawWoodCheeks` draw two embedded 140x1400 JPEGs (assets/wood/wood-left.jpg, wood-right.jpg, bytes in include/catui/WoodData.h) stretched to the cheek, thin black edge. Web mockups: copy assets/wood/cat-wood.css (`.cheek.l`, `.cheek.r`). Never draw a different wood. The older PurrOne gradient wood (2026-10-19) is replaced.
