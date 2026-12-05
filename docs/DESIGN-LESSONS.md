@@ -13,3 +13,9 @@ Rules learned in real testing. Keep adding to this list whenever a bug is fixed.
 
 ## The wood panel (changed 2026-11-27)
 One wood for every plugin and app: the walnut of Pawphet-800 (chosen by the owner over nine other woods, "much better than all the other ones"). JUCE: `catui::drawWood`, `drawWoodCheeks` draw two embedded 140x1400 JPEGs (assets/wood/wood-left.jpg, wood-right.jpg, bytes in include/catui/WoodData.h) stretched to the cheek, thin black edge. Web mockups: copy assets/wood/cat-wood.css (`.cheek.l`, `.cheek.r`). Never draw a different wood. The older PurrOne gradient wood (2026-10-19) is replaced.
+
+## No footer strip (2026-12-05)
+No plugin, app or mockup window has a footer line at the bottom: no "Studio 87 · Product vX design mockup", no window size read-out, no version line. The version lives in About and Support. When a footer is removed, shrink the window height by the strip (height plus gap) so the modules keep their size, and regenerate the native layout from the mockup.
+
+## Wood audit before calling anything ready
+Grep for the old woods (`3d2210`, `5B3A22`, `repeating-linear-gradient` on a cheek, a hand written `paintWood`) and replace every hit with the walnut. Black Cat v1.0.0 shipped with the old gradient wood; the two settings mockups here still had it until 2026-12-05. A repo that does not link cat-ui copies `assets/wood/wood-left.jpg` and `wood-right.jpg` and adds them to the JUCE binary data (Black Cat: `tools/sync_wood.sh`).
