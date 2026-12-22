@@ -17,5 +17,10 @@ One wood for every plugin and app: the walnut of Pawphet-800 (chosen by the owne
 ## No footer strip (2026-12-05)
 No plugin, app or mockup window has a footer line at the bottom: no "Studio 87 · Product vX design mockup", no window size read-out, no version line. The version lives in About and Support. When a footer is removed, shrink the window height by the strip (height plus gap) so the modules keep their size, and regenerate the native layout from the mockup.
 
+## No plain windows, ever (2026-12-22)
+Settings, parameter lists and dialogs are drawn inside the plugin window in the plugin's own look. UltraNova v0.6.0 still opened the developer list from its gear button, with empty labels (`juce::Label (text)` sets the component name, not the text). Working example to copy: `src/ui/ParamsPage.h` in linux-ultranova-controller (pages instead of a scrollbar, search, groups, MIDI channels). Buttons and displays copied from a mockup must all do something or not be there.
+
 ## Wood audit before calling anything ready
+Run `sh tools/audit_ui.sh <plugin repo>` first: it finds old wood and plain windows.
+
 Grep for the old woods (`3d2210`, `5B3A22`, `repeating-linear-gradient` on a cheek, a hand written `paintWood`) and replace every hit with the walnut. Black Cat v1.0.0 shipped with the old gradient wood; the two settings mockups here still had it until 2026-12-05. A repo that does not link cat-ui copies `assets/wood/wood-left.jpg` and `wood-right.jpg` and adds them to the JUCE binary data (Black Cat: `tools/sync_wood.sh`).
