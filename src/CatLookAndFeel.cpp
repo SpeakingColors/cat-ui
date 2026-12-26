@@ -59,6 +59,7 @@ static const juce::Image& woodImage(bool right)
 void drawWood(juce::Graphics& g, juce::Rectangle<int> r, bool right)
 {
     // The walnut wood (Pawphet-800 look, chosen 2026-11-27): one image per side, stretched to the cheek, thin black edge.
+    g.setOpacity(1.0f);      // an image takes the opacity of the last colour: without this the wood came out dark
     const auto& img = woodImage(right);
     if (img.isValid())
     {
